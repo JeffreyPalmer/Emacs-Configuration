@@ -271,9 +271,6 @@
   :config
   (avy-setup-default))
 
-(use-package casual-avy
-  :bind ("C-M-g" . casual-avy-tmenu))
-
 ;; Try harder apropros
 (setq-default apropos-do-all t)
 
@@ -1140,8 +1137,6 @@
             (org-tags-match-list-sublevels nil)))))
   (org-clock-persistence-insinuate))
 
-(require 'org-protocol)
-
 (with-eval-after-load 'org-faces
   ;; Increase the size of various headings
   (set-face-attribute 'org-document-title nil :font jpalmer/variable-font :weight 'regular :height 1.3)
@@ -1210,16 +1205,19 @@
 
 ;; Install any required org-contrib libraries
 (use-package org-contrib
+  :after org
   :config
   (require 'org-checklist))
 
 (use-package org-review
+  :after org
   :bind
   (("C-c v" . org-review-insert-last-review)))
 
 ;; FIXME: This is disabled for now
 ;; Add support for pomodoro time tracking
 (use-package org-pomodoro
+  :after org
   :bind
   ("s-p" . org-pomodoro)
   :config
@@ -1227,11 +1225,13 @@
         org-pomodoro-format "🍅~%s"))
 
 ;; TODO: Enable this once org mode is fully set up
-(require 'org-tempo)
-(add-to-list 'org-structure-template-alist '("el" . "src emacs-lisp"))
-(add-to-list 'org-structure-template-alist '("sh" . "src shell"))
+(with-eval-after-load "Org"
+  (require 'org-tempo)
+  (add-to-list 'org-structure-template-alist '("el" . "src emacs-lisp"))
+  (add-to-list 'org-structure-template-alist '("sh" . "src shell")))
 
 (use-package org-appear
+  :after org
   :hook (org-mode . org-appear-mode))
 
 (defun jpalmer/org-babel-tangle-config ()
@@ -1243,6 +1243,7 @@
 (add-hook 'org-mode-hook (lambda () (add-hook 'after-save-hook #'jpalmer/org-babel-tangle-config)))
 
 (use-package org-ql
+  :after org
   :straight (:host github
              :repo "alphapapa/org-ql"
              :files (:defaults (:exclude "helm-org-ql.el")))
@@ -1250,7 +1251,8 @@
 
 ;; Now add support for org-file searching using org-ql-find into consult
 
-(use-package org-chef)
+(use-package org-chef
+  :after org)
 
 (add-hook 'text-mode-hook 'turn-on-visual-line-mode)
 
