@@ -1823,9 +1823,9 @@ Description:
 ;; End:
 
 #+end_src
-** Beads
+** Beads [disabled]
 Use beads.el to be able to interactively browse and edit a beads repo.
-#+begin_src emacs-lisp
+#+begin_src emacs-lisp :tangle no
   (use-package beads
     :straight (:host github :repo "r0man/beads.el"))
 #+end_src
